@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Women's Day 20/10</title>
+  <style>
+    *,
+    *::after,
+    *::before {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-color: #000;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: var(--dark-color);
+      overflow: hidden;
+      perspective: 1000px;
+      padding: 50px 0px;
+    }
+
+    .happy-woman-day {
+      color: #fff;
+      font-size: 48px;
+      font-weight: bold;
+      position: fixed;
+      top: 50px;
+      text-align: center;
+      width: 100%;
+      text-shadow: 0 0 25px #ff66cc, 0 0 45px #ff99ff;
+      opacity: 0;
+      animation: fadeInText 4s ease-in-out forwards;
+    }
+
+    @keyframes fadeInText {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .flowers {
+      position: relative;
+      display: flex;
+      transform-style: preserve-3d;
+      margin-top: 80px;
+    }
+
+    .flower {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      margin: 0 15px;
+      animation: growFlower 6s ease-in-out infinite;
+    }
+
+    @keyframes growFlower {
+
+      0%,
+      100% {
+        transform: translateY(20px) scale(0.9);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: translateY(-10px) scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    .flower__leaf {
+      width: 20px;
+      height: 60px;
+      background: radial-gradient(circle at 50% 50%, #ff99cc, #ff66cc);
+      border-radius: 50%;
+      transform-origin: bottom center;
+      margin: 0 2px;
+      box-shadow: 0 0 15px rgba(255, 153, 255, 0.7);
+      animation: bloom 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes bloom {
+      0% {
+        transform: rotate(-15deg) scaleY(0.7);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: rotate(15deg) scaleY(1.1);
+        opacity: 1;
+      }
+    }
+
+    .flower__line {
+      width: 4px;
+      height: 100px;
+      background: linear-gradient(to top, #007700, #00aa00);
+      border-radius: 2px;
+      position: absolute;
+      bottom: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .not-loaded {
+      opacity: 0;
+    }
+
+    body:not(.not-loaded) {
+      transition: opacity 2s ease-in-out;
+      opacity: 1;
+    }
+
+    /* 🌸 Ảnh trung tâm */
+    .center-image {
+      width: 260px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 20px 0 40px 0;
+      box-shadow: 0 0 50px rgba(255, 105, 180, 0.8), 0 0 100px rgba(255, 182, 193, 0.4);
+      opacity: 0;
+      transform: scale(0.8);
+      animation: fadeInImage 3s ease-in-out 1.5s forwards, glowPulse 4s infinite alternate;
+      border: 4px solid rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes fadeInImage {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes glowPulse {
+      from {
+        box-shadow: 0 0 40px rgba(255, 182, 193, 0.5), 0 0 80px rgba(255, 105, 180, 0.4);
+      }
+
+      to {
+        box-shadow: 0 0 70px rgba(255, 192, 203, 0.9), 0 0 120px rgba(255, 105, 180, 0.6);
+      }
+    }
+  </style>
+</head>
+
+<body class="not-loaded">
+  <div class="happy-woman-day">💐 Happy Women's Day 20/10 💐</div>
+
+  <!-- 🌸 Hình trung tâm (hình cực đẹp) -->
+  <img src="/images/ey.jpg" alt="Happy Women" class="center-image">
+
+  <p class="content">20/10 vui vẻ nhé em! Chúc em luôn hạnh phúc, luôn được yêu thương – đặc biệt là bởi anh. 💞</p>
+  <style>
+    .content {
+      color: #fff;
+      font-size: 20px;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 20px 40px 20px;
+      text-shadow: 0 0 15px #ff66cc, 0 0 25px #ff99ff;
+    }
+  </style>
+
+  <!-- <div class="flowers">
+    <div class="flower">
+      <div class="flower__leaf"></div>
+      <div class="flower__leaf"></div>
+      <div class="flower__leaf"></div>
+      <div class="flower__line"></div>
+    </div>
+    <div class="flower">
+      <div class="flower__leaf"></div>
+      <div class="flower__leaf"></div>
+      <div class="flower__leaf"></div>
+      <div class="flower__line"></div>
+    </div>
+    <div class="flower">
+      <div class="flower__leaf"></div>
+      <div class="flower__leaf"></div>
+        
+    </div>
+  </div> -->
+
+  <script>
+    // small page-load visual tweak (existing behavior)
+    window.onload = () => {
+      const c = setTimeout(() => {
+        document.body.classList.remove("not-loaded");
+        clearTimeout(c);
+      }, 800);
+    };
+  </script>
+
+  <script>
+    /* Fireworks canvas effect
+       Starts automatically after 3 seconds. Adapted from provided code.
+    */
+
+    // make sure the DOM is ready (script is at end of body, so elements exist)
+    (function () {
+      // shim for requestAnimationFrame
+      window.requestAnimFrame = (function () {
+        return window.requestAnimationFrame ||
+          window.webkitRequestAnimationFrame ||
+          window.mozRequestAnimationFrame ||
+          function (callback) {
+            window.setTimeout(callback, 1000 / 60);
+          };
+      })();
+
+      var canvas = document.getElementById('canvas'),
+        ctx = canvas.getContext('2d'),
+        cw = window.innerWidth,
+        ch = window.innerHeight,
+        fireworks = [],
+        particles = [],
+        hue = 120,
+        limiterTotal = 20,
+        limiterTick = 0,
+        timerTotal = 500,
+        timerTick = 0,
+        mousedown = false,
+        mx,
+        my;
+
+      // canvas styling so it sits behind content but above background
+      canvas.style.position = 'fixed';
+      canvas.style.left = '0';
+      canvas.style.top = '0';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      canvas.style.zIndex = '0';
+      canvas.style.pointerEvents = 'auto';
+
+      // ensure content floats above canvas
+      var bringFront = function () {
+        var els = document.querySelectorAll('.happy-woman-day, .center-image, .content');
+        for (var i = 0; i < els.length; i++) {
+          els[i].style.position = 'relative';
+          els[i].style.zIndex = '1';
+        }
+      };
+      bringFront();
+
+      // set canvas dimensions
+      function setSize() {
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+      setSize();
+      window.addEventListener('resize', setSize);
+
+      // helper functions
+      function random(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function calculateDistance(p1x, p1y, p2x, p2y) {
+        var xDistance = p1x - p2x,
+          yDistance = p1y - p2y;
+        return Math.sqrt(Math.pow(xDistance, 2) + Math.pow(yDistance, 2));
+      }
+
+      // Firework
+      function Firework(sx, sy, tx, ty) {
+        this.x = sx; this.y = sy; this.sx = sx; this.sy = sy; this.tx = tx; this.ty = ty;
+        this.distanceToTarget = calculateDistance(sx, sy, tx, ty);
+        this.distanceTraveled = 0;
+        this.coordinates = [];
+        this.coordinateCount = 3;
+        while (this.coordinateCount--) {
+          this.coordinates.push([this.x, this.y]);
+        }
+        this.angle = Math.atan2(ty - sy, tx - sx);
+        this.speed = 2; this.acceleration = 1.05; this.brightness = random(50, 70);
+        this.targetRadius = 1;
+      }
+
+      Firework.prototype.update = function (index) {
+        this.coordinates.pop();
+        this.coordinates.unshift([this.x, this.y]);
+        if (this.targetRadius < 8) {
+          this.targetRadius += 0.3;
+        } else {
+          this.targetRadius = 1;
+        }
+        this.speed *= this.acceleration;
+        var vx = Math.cos(this.angle) * this.speed,
+          vy = Math.sin(this.angle) * this.speed;
+        this.distanceTraveled = calculateDistance(this.sx, this.sy, this.x + vx, this.y + vy);
+        if (this.distanceTraveled >= this.distanceToTarget) {
+          createParticles(this.tx, this.ty);
+          fireworks.splice(index, 1);
+        } else {
+          this.x += vx; this.y += vy;
+        }
+      };
+
+      Firework.prototype.draw = function () {
+        ctx.beginPath();
+        ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+        ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = 'hsl(' + hue + ', 100%, ' + this.brightness + '%)';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.stroke();
+      };
+
+      // Particle
+      function Particle(x, y) {
+        this.x = x; this.y = y; this.coordinates = []; this.coordinateCount = 5;
+        while (this.coordinateCount--) {
+          this.coordinates.push([this.x, this.y]);
+        }
+        this.angle = random(0, Math.PI * 2); this.speed = random(1, 10);
+        this.friction = 0.95; this.gravity = 0.6;
+        this.hue = random(hue - 20, hue + 20);
+        this.brightness = random(50, 80); this.alpha = 1; this.decay = random(0.0075, 0.009);
+      }
+
+      Particle.prototype.update = function (index) {
+        this.coordinates.pop();
+        this.coordinates.unshift([this.x, this.y]);
+        this.speed *= this.friction;
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed + this.gravity;
+        this.alpha -= this.decay;
+        if (this.alpha <= this.decay) {
+          particles.splice(index, 1);
+        }
+      };
+
+      Particle.prototype.draw = function () {
+        ctx.beginPath();
+        ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+        ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = 'hsla(' + this.hue + ', 100%, ' + this.brightness + '%, ' + this.alpha + ')';
+        ctx.stroke();
+      };
+
+      function createParticles(x, y) {
+        var particleCount = 20;
+        while (particleCount--) {
+          particles.push(new Particle(x, y));
+        }
+      }
+
+      // main loop (do not start immediately)
+      function loop() {
+        requestAnimFrame(loop);
+        hue += 0.5;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.globalCompositeOperation = 'lighter';
+
+        var i = fireworks.length;
+        while (i--) {
+          fireworks[i].draw();
+          fireworks[i].update(i);
+        }
+
+        var j = particles.length;
+        while (j--) {
+          particles[j].draw();
+          particles[j].update(j);
+        }
+
+        // auto launches
+        if (timerTick >= timerTotal) {
+          timerTick = 0;
+        } else {
+          var temp = timerTick % 400;
+          if (temp <= 15) {
+            fireworks.push(new Firework(100, ch, random(190, 200), random(90, 100)));
+            fireworks.push(new Firework(cw - 100, ch, random(cw - 200, cw - 190), random(90, 100)));
+          }
+          var temp3 = temp / 10;
+          if (temp > 319) {
+            fireworks.push(new Firework(300 + (temp3 - 31) * 100, ch, 300 + (temp3 - 31) * 100, 200));
+          }
+          timerTick++;
+        }
+
+        // mouse limiter
+        if (limiterTick >= limiterTotal) {
+          if (mousedown) {
+            fireworks.push(new Firework(cw / 2, ch, mx, my));
+            limiterTick = 0;
+          }
+        } else {
+          limiterTick++;
+        }
+      }
+
+      // mouse events (use canvas bounding rect to compute coordinates)
+      function updateMouseCoords(e) {
+        var rect = canvas.getBoundingClientRect();
+        mx = e.clientX - rect.left;
+        my = e.clientY - rect.top;
+      }
+
+      canvas.addEventListener('mousemove', function (e) {
+        updateMouseCoords(e);
+      });
+      canvas.addEventListener('mousedown', function (e) {
+        e.preventDefault(); mousedown = true; updateMouseCoords(e);
+      });
+      canvas.addEventListener('mouseup', function (e) {
+        e.preventDefault(); mousedown = false; updateMouseCoords(e);
+      });
+
+      // start the fireworks loop after 3 seconds
+      setTimeout(function () {
+        // initial automated launches to make it interesting immediately
+        fireworks.push(new Firework(cw / 2, ch, cw / 2, ch / 3));
+        loop();
+      }, 3000);
+
+    })();
+  </script>
+
+  <a></a>
+  <canvas id="canvas"></canvas>
+
+
+
+  <script>
+    window.onload = () => {
+      const c = setTimeout(() => {
+        document.body.classList.remove("not-loaded");
+        clearTimeout(c);
+      }, 800);
+    };
+  </script>
+
+</body>
+
+</html>
